@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Админ-панель</h1>
+
+{% if expiring %}
+<div class="card" style="border-left: 3px solid red;">
+    <h3>Истекающие аренды</h3>
+    <table>
+        <tr><th>Пользователь</th><th>Книга</th><th>До</th><th></th></tr>
+        {% for item in expiring %}
+        <tr>
+            <td>{{ item.username }}</td>
+            <td>{{ item.title }}</td>
+            <td>{{ item.rent_end_date }}</td>
+            <td><a href="/admin/notify/{{ item.id }}" class="btn">Уведомить</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+<div class="card">
+    <h3>Книги <a href="/admin/book/new" class="btn">+ Добавить</a></h3>
+    <table>
+        <tr><th>Название</th><th>Автор</th><th>Категория</th><th>Цена</th><th>Статус</th><th></th></tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.category }}</td>
+            <td>{{ book.price }}</td>
+            <td>{% if book.available %}Да{% else %}Нет{% endif %}</td>
+            <td>
+                <a href="/admin/book/{{ book.id }}/edit" class="btn">Изм.</a>
+                <a href="/admin/book/{{ book.id }}/delete" class="btn btn-danger" onclick="return confirm('Удалить?')">Уд.</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Публичные посты</h2>
+
+{% if current_tag %}
+<p>Тег: <span class="tag">{{ current_tag }}</span> <a href="/">сбросить</a></p>
+{% endif %}
+
+{% for post in posts %}
+<div class="card">
+    <h3>
+        {% if post.is_private %}<span style="color:red;">[Приватный]</span> {% endif %}
+        <a href="/post/{{ post.id }}">{{ post.title }}</a>
+    </h3>
+    <p class="meta"><a href="/user/{{ post.user_id }}">{{ post.username }}</a> | {{ post.created_at }}</p>
+    
+    {% if post.is_private and session.user_id != post.user_id %}
+        <p style="color:#666;">Содержимое скрыто. Нужен доступ.</p>
+    {% else %}
+        <p>{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+    {% endif %}
+    
+    {% if post.tags %}
+        {% for tag in post.tags.split(',') %}
+            <a href="/?tag={{ tag.strip() }}" class="tag">{{ tag.strip() }}</a>
+        {% endfor %}
+    {% endif %}
+</div>
+{% else %}
+<div class="card"><p>Постов нет</p></div>
+{% endfor %}
+{% endblock %}

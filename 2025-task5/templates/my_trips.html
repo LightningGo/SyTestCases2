@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Мои путешествия</h1>
+<p><a href="/trip/new" class="btn">+ Добавить</a></p>
+
+{% for trip in trips %}
+<div class="card">
+    <h3><a href="/trip/{{ trip.id }}">{{ trip.title }}</a></h3>
+    <p class="location">{{ trip.location }}</p>
+    <p>{{ trip.description[:100] }}...</p>
+    {% if trip.cost %}<span class="cost">{{ trip.cost|int }} руб.</span>{% endif %}
+    <p>
+        <a href="/trip/{{ trip.id }}/edit" class="btn">Ред.</a>
+        <a href="/trip/{{ trip.id }}/delete" class="btn btn-danger" onclick="return confirm('Удалить?')">Уд.</a>
+    </p>
+</div>
+{% else %}
+<div class="card"><p>Нет записей. <a href="/trip/new">Добавить</a></p></div>
+{% endfor %}
+{% endblock %}

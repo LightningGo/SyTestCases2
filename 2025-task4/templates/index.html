@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Каталог книг</h1>
+
+<form class="filters" method="GET">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for cat in categories %}
+            <option value="{{ cat.category }}" {% if current_category == cat.category %}selected{% endif %}>{{ cat.category }}</option>
+        {% endfor %}
+    </select>
+    
+    <select name="author">
+        <option value="">Все авторы</option>
+        {% for a in authors %}
+            <option value="{{ a.author }}" {% if current_author == a.author %}selected{% endif %}>{{ a.author }}</option>
+        {% endfor %}
+    </select>
+    
+    <select name="year">
+        <option value="">Все годы</option>
+        {% for y in years %}
+            <option value="{{ y.year }}" {% if current_year == y.year|string %}selected{% endif %}>{{ y.year }}</option>
+        {% endfor %}
+    </select>
+    
+    <select name="sort">
+        <option value="title" {% if current_sort == 'title' %}selected{% endif %}>По названию</option>
+        <option value="author" {% if current_sort == 'author' %}selected{% endif %}>По автору</option>
+        <option value="year" {% if current_sort == 'year' %}selected{% endif %}>По году</option>
+        <option value="price" {% if current_sort == 'price' %}selected{% endif %}>По цене</option>
+    </select>
+    
+    <button type="submit" class="btn">Применить</button>
+    <a href="/" class="btn">Сбросить</a>
+</form>
+
+{% for book in books %}
+<div class="card">
+    <span class="category">{{ book.category }}</span>
+    <h3><a href="/book/{{ book.id }}">{{ book.title }}</a></h3>
+    <p>{{ book.author }}, {{ book.year }}</p>
+    <p class="price">{{ book.price }} руб.</p>
+    <small>Аренда от {{ book.rent_price }} руб.</small>
+</div>
+{% else %}
+<div class="card"><p>Книги не найдены</p></div>
+{% endfor %}
+{% endblock %}

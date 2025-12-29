@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>{% if book %}Редактировать{% else %}Добавить книгу{% endif %}</h2>
+    <form method="POST">
+        <input type="text" name="title" placeholder="Название" value="{{ book.title if book else '' }}" required>
+        <input type="text" name="author" placeholder="Автор" value="{{ book.author if book else '' }}" required>
+        <input type="text" name="category" placeholder="Категория" value="{{ book.category if book else '' }}" required>
+        <input type="number" name="year" placeholder="Год" value="{{ book.year if book else '' }}" required>
+        <input type="number" step="0.01" name="price" placeholder="Цена покупки" value="{{ book.price if book else '' }}" required>
+        <input type="number" step="0.01" name="rent_price" placeholder="Цена аренды (2 нед)" value="{{ book.rent_price if book else '' }}" required>
+        <textarea name="description" placeholder="Описание">{{ book.description if book else '' }}</textarea>
+        {% if book %}
+        <label><input type="checkbox" name="available" {% if book.available %}checked{% endif %}> Доступна</label>
+        {% endif %}
+        <br><br>
+        <button type="submit" class="btn">Сохранить</button>
+        <a href="/admin" class="btn">Отмена</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>{{ user.username }}</h1>
+    <p>Путешествий: {{ trips|length }}</p>
+</div>
+
+<h2>Путешествия</h2>
+{% for trip in trips %}
+<div class="card">
+    <h3><a href="/trip/{{ trip.id }}">{{ trip.title }}</a></h3>
+    <p class="location">{{ trip.location }}</p>
+    <p class="meta">{{ trip.created_at }}</p>
+</div>
+{% else %}
+<div class="card"><p>Нет путешествий</p></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Моя лента</h2>
+<p class="meta">Посты от подписок</p>
+
+{% for post in posts %}
+<div class="card">
+    <h3>
+        {% if post.is_private %}<span style="color:red;">[Приватный]</span> {% endif %}
+        <a href="/post/{{ post.id }}">{{ post.title }}</a>
+    </h3>
+    <p class="meta"><a href="/user/{{ post.user_id }}">{{ post.username }}</a> | {{ post.created_at }}</p>
+    {% if post.is_private %}
+        <p style="color:#666;">Содержимое скрыто. Нужен доступ.</p>
+    {% else %}
+        <p>{{ post.content[:200] }}...</p>
+    {% endif %}
+</div>
+{% else %}
+<div class="card"><p>Лента пуста. <a href="/">Найдите авторов</a></p></div>
+{% endfor %}
+{% endblock %}

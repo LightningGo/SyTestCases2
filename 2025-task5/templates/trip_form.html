@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>{% if trip %}Редактировать{% else %}Новое путешествие{% endif %}</h2>
+    <form method="POST">
+        <label>Название</label>
+        <input type="text" name="title" value="{{ trip.title if trip else '' }}" required>
+        
+        <label>Описание</label>
+        <textarea name="description" rows="5" required>{{ trip.description if trip else '' }}</textarea>
+        
+        <label>Место</label>
+        <input type="text" name="location" value="{{ trip.location if trip else '' }}" required placeholder="Город, страна">
+        
+        <label>Широта (необязательно)</label>
+        <input type="number" step="0.000001" name="latitude" value="{{ trip.latitude if trip and trip.latitude else '' }}" placeholder="55.7558">
+        
+        <label>Долгота (необязательно)</label>
+        <input type="number" step="0.000001" name="longitude" value="{{ trip.longitude if trip and trip.longitude else '' }}" placeholder="37.6173">
+        
+        <label>URL фото (необязательно)</label>
+        <input type="url" name="image_url" value="{{ trip.image_url if trip else '' }}">
+        
+        <label>Стоимость, руб. (необязательно)</label>
+        <input type="number" name="cost" value="{{ trip.cost|int if trip and trip.cost else '' }}">
+        
+        <label>Места для посещения</label>
+        <textarea name="places_to_visit" rows="3">{{ trip.places_to_visit if trip else '' }}</textarea>
+        
+        <hr style="margin:15px 0;">
+        <b>Оценки (1-10, необязательно):</b><br><br>
+        
+        <label>🚗 Удобство передвижения</label>
+        <input type="number" name="transport_rating" min="1" max="10" value="{{ trip.transport_rating if trip and trip.transport_rating else '' }}" placeholder="От 1 до 10">
+        
+        <label>🛡️ Безопасность</label>
+        <input type="number" name="safety_rating" min="1" max="10" value="{{ trip.safety_rating if trip and trip.safety_rating else '' }}" placeholder="От 1 до 10">
+        
+        <label>👥 Населенность</label>
+        <input type="number" name="population_rating" min="1" max="10" value="{{ trip.population_rating if trip and trip.population_rating else '' }}" placeholder="От 1 до 10">
+        
+        <label>🌳 Растительность</label>
+        <input type="number" name="nature_rating" min="1" max="10" value="{{ trip.nature_rating if trip and trip.nature_rating else '' }}" placeholder="От 1 до 10">
+        
+        <br>
+        <button type="submit" class="btn">Сохранить</button>
+        <a href="/" class="btn">Отмена</a>
+    </form>
+</div>
+{% endblock %}

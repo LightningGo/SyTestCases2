@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Путешествия</h1>
+
+{% for trip in trips %}
+<div class="card">
+    {% if trip.image_url %}
+        <img src="{{ trip.image_url }}" class="trip-img" style="max-height:150px;">
+    {% endif %}
+    <h3><a href="/trip/{{ trip.id }}">{{ trip.title }}</a></h3>
+    <p class="meta"><a href="/user/{{ trip.user_id }}">{{ trip.username }}</a> | {{ trip.created_at }}</p>
+    <p class="location">{{ trip.location }}</p>
+    <p>{{ trip.description[:150] }}{% if trip.description|length > 150 %}...{% endif %}</p>
+    {% if trip.cost %}<span class="cost">{{ trip.cost|int }} руб.</span>{% endif %}
+</div>
+{% else %}
+<div class="card"><p>Путешествий нет</p></div>
+{% endfor %}
+{% endblock %}

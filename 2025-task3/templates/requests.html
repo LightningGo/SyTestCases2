@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Запросы на доступ</h2>
+
+{% for req in requests %}
+<div class="card">
+    <p><b>{{ req.username }}</b> просит доступ к "{{ req.title }}"</p>
+    <a href="/approve_access/{{ req.post_id }}/{{ req.user_id }}" class="btn btn-success">Одобрить</a>
+</div>
+{% else %}
+<div class="card"><p>Нет запросов</p></div>
+{% endfor %}
+{% endblock %}

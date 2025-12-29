@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    {% if post.is_private %}<b style="color:red;">Приватный пост</b>{% endif %}
+    <h2>{{ post.title }}</h2>
+    <p class="meta">Автор: <a href="/user/{{ post.user_id }}">{{ post.username }}</a> | {{ post.created_at }}</p>
+    
+    {% if can_view %}
+        <p style="white-space: pre-wrap;">{{ post.content }}</p>
+        
+        {% if post.tags %}
+            {% for tag in post.tags.split(',') %}
+                <a href="/?tag={{ tag.strip() }}" class="tag">{{ tag.strip() }}</a>
+            {% endfor %}
+        {% endif %}
+        
+        {% if session.user_id == post.user_id %}
+            <p>
+                <a href="/post/{{ post.id }}/edit" class="btn">Редактировать</a>
+                <a href="/post/{{ post.id }}/delete" class="btn btn-danger" onclick="return confirm('Удалить?')">Удалить</a>
+            </p>
+        {% endif %}
+    {% else %}
+        <p>Приватный пост. Нужен доступ.</p>
+        {% if session.user_id %}
+            <a href="/post/{{ post.id }}/request_access" class="btn">Запросить доступ</a>
+        {% else %}
+            <p><a href="/login">Войдите</a> для запроса</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+{% if can_view %}
+<div class="card">
+    <h3>Комментарии</h3>
+    {% if session.user_id %}
+        <form method="POST" action="/post/{{ post.id }}/comment">
+            <textarea name="content" placeholder="Комментарий" rows="2" required></textarea>
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+    {% endif %}
+    
+    {% for comment in comments %}
+        <div class="comment">
+            <b>{{ comment.username }}</b> <small>{{ comment.created_at }}</small>
+            <p>{{ comment.content }}</p>
+        </div>
+    {% else %}
+        <p>Комментариев нет</p>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

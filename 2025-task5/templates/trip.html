@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>{{ trip.title }}</h1>
+    <p class="meta">Автор: <a href="/user/{{ trip.user_id }}">{{ trip.username }}</a> | {{ trip.created_at }}</p>
+    
+    {% if trip.image_url %}
+        <img src="{{ trip.image_url }}" class="trip-img">
+    {% endif %}
+    
+    <p class="location"><b>Место:</b> {{ trip.location }}</p>
+    
+    {% if trip.latitude and trip.longitude %}
+    <p>Координаты: {{ trip.latitude }}, {{ trip.longitude }}</p>
+    <iframe 
+        width="100%" height="250" frameborder="0"
+        src="https://www.openstreetmap.org/export/embed.html?bbox={{ trip.longitude - 0.05 }}%2C{{ trip.latitude - 0.03 }}%2C{{ trip.longitude + 0.05 }}%2C{{ trip.latitude + 0.03 }}&layer=mapnik&marker={{ trip.latitude }}%2C{{ trip.longitude }}">
+    </iframe>
+    <p><a href="https://www.openstreetmap.org/?mlat={{ trip.latitude }}&mlon={{ trip.longitude }}#map=14/{{ trip.latitude }}/{{ trip.longitude }}" target="_blank">Открыть карту</a></p>
+    {% endif %}
+    
+    <p style="white-space: pre-wrap;">{{ trip.description }}</p>
+    
+    {% if trip.cost %}<p class="cost">Стоимость: {{ trip.cost|int }} руб.</p>{% endif %}
+    
+    {% if trip.transport_rating or trip.safety_rating or trip.population_rating or trip.nature_rating %}
+    <div style="background:#f0f8ff; padding:10px; margin-top:10px;">
+        <b>Оценки (1-10):</b><br>
+        {% if trip.transport_rating %}<span>🚗 Удобство передвижения: {{ trip.transport_rating }}/10</span><br>{% endif %}
+        {% if trip.safety_rating %}<span>🛡️ Безопасность: {{ trip.safety_rating }}/10</span><br>{% endif %}
+        {% if trip.population_rating %}<span>👥 Населенность: {{ trip.population_rating }}/10</span><br>{% endif %}
+        {% if trip.nature_rating %}<span>🌳 Растительность: {{ trip.nature_rating }}/10</span><br>{% endif %}
+    </div>
+    {% endif %}
+    
+    {% if trip.places_to_visit %}
+    <div style="background:#f9f9f9; padding:10px; margin-top:10px;">
+        <b>Места для посещения:</b>
+        <p style="white-space: pre-wrap;">{{ trip.places_to_visit }}</p>
+    </div>
+    {% endif %}
+    
+    {% if session.user_id == trip.user_id %}
+    <p>
+        <a href="/trip/{{ trip.id }}/edit" class="btn">Редактировать</a>
+        <a href="/trip/{{ trip.id }}/delete" class="btn btn-danger" onclick="return confirm('Удалить?')">Удалить</a>
+    </p>
+    {% endif %}
+</div>
+<p><a href="/">Назад</a></p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>{{ user.username }}</h2>
+    {% if session.user_id and session.user_id != user.id %}
+        {% if is_following %}
+            <a href="/unfollow/{{ user.id }}" class="btn btn-danger">Отписаться</a>
+        {% else %}
+            <a href="/follow/{{ user.id }}" class="btn btn-success">Подписаться</a>
+        {% endif %}
+    {% endif %}
+</div>
+
+<h3>Посты</h3>
+{% for post in posts %}
+<div class="card">
+    <h4>
+        {% if post.is_private %}<span style="color:red;">[Приватный]</span> {% endif %}
+        <a href="/post/{{ post.id }}">{{ post.title }}</a>
+    </h4>
+    <p class="meta">{{ post.created_at }}</p>
+</div>
+{% else %}
+<div class="card"><p>Постов нет</p></div>
+{% endfor %}
+{% endblock %}

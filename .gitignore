@@ -1,0 +1,10 @@
+# Pycache
+__pycache__/
+*.pyc
+*.pyo
+# VE
+venv/
+env/
+# IDE
+.vscode/
+
